@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <title>Papa Lanches - Pedidos</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+      }
+      .card {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .btn {
+        background: #e67e22;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Olá, {{ session['user_nome'] }}! 🍔</h1>
+
+    <h2>Cardápio</h2>
+    {% for lanche in lanches %}
+    <div class="card">
+      <div>
+        <strong>{{ lanche.nome }}</strong> - R$ {{ lanche.preco }} <br />
+        <small>Estoque: {{ lanche.estoque }}</small>
+      </div>
+      <form action="/fazer_pedido/{{ lanche.id }}" method="POST">
+        <input
+          type="number"
+          name="quantidade"
+          value="1"
+          min="1"
+          style="width: 40px"
+        />
+        <button class="btn" type="submit">Pedir Agora</button>
+      </form>
+    </div>
+    {% endfor %}
+
+    <hr />
+    <h3>Meus Últimos Pedidos</h3>
+    <ul>
+      {% for p in pedidos %}
+      <li>{{ p.nome }} (x{{ p.quantidade }}) - Total: R$ {{ p.total }}</li>
+      {% endfor %}
+    </ul>
+
+    <a href="/">Sair</a>
+  </body>
+</html>
